@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronunciation Trainer</title>
+    <link rel="stylesheet" href="/static/core/style.css?v=3">
+    <script src="/static/core/recorder.js?v=3" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 English Pronunciation Trainer</h1>
+
+        <div class="controls">
+            <div class="difficulty-selector">
+                <label for="difficulty">Selecione a dificuldade:</label>
+                <select id="difficulty" onchange="loadText()">
+                    <option value="beginner">Iniciante</option>
+                    <option value="intermediate">Intermediário</option>
+                    <option value="advanced">Avançado</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="text-display">
+            <div class="text-header">
+                <h2>Leia o texto em voz alta:</h2>
+                <button onclick="generateNewText()" class="generate-button" title="Gerar novo texto">
+                    🔄 Novo Texto
+                </button>
+            </div>
+            <p id="text-to-read" class="text-content">Carregando...</p>
+            <p id="text-source" class="text-source"></p>
+        </div>
+
+        <div class="recording-controls">
+            <button id="mic-button" onclick="toggleRecording()" class="mic-button">
+                <span id="mic-icon">🎤</span>
+                <span id="mic-text">Ativar Microfone</span>
+            </button>
+            <p id="recording-status" class="status"></p>
+        </div>
+
+        <div id="result" class="result"></div>
+    </div>
+</body>
+</html>
